@@ -26,29 +26,68 @@ A API permite:
 
 Tudo isso representado em endpoints REST padronizados.
 
----
+## 🧍‍♂️ Pacientes
+| Método | Endpoint               | Descrição                |
+| ------ | ---------------------- | ------------------------ |
+| GET    | `/api/pacientes/`      | Lista todos os pacientes |
+| POST   | `/api/pacientes/`      | Cria um novo paciente    |
+| GET    | `/api/pacientes/{id}/` | Detalha um paciente      |
+| PUT    | `/api/pacientes/{id}/` | Atualiza dados           |
+| PATCH  | `/api/pacientes/{id}/` | Atualiza parcialmente    |
+| DELETE | `/api/pacientes/{id}/` | Remove paciente          |
 
-# 🏗 Arquitetura do Projeto
+## 🩺 Médicos
+| Método | Endpoint             | Descrição             |
+| ------ | -------------------- | --------------------- |
+| GET    | `/api/medicos/`      | Lista médicos         |
+| POST   | `/api/medicos/`      | Cria médico           |
+| GET    | `/api/medicos/{id}/` | Detalha médico        |
+| PUT    | `/api/medicos/{id}/` | Atualiza              |
+| PATCH  | `/api/medicos/{id}/` | Atualiza parcialmente |
+| DELETE | `/api/medicos/{id}/` | Remove médico         |
 
-A estrutura segue o padrão do Django:
+### 🗓 Consultas
+| Método | Endpoint               | Descrição             |
+| ------ | ---------------------- | --------------------- |
+| GET    | `/api/consultas/`      | Lista consultas       |
+| POST   | `/api/consultas/`      | Agenda consulta       |
+| GET    | `/api/consultas/{id}/` | Detalha consulta      |
+| PUT    | `/api/consultas/{id}/` | Atualiza              |
+| PATCH  | `/api/consultas/{id}/` | Atualiza parcialmente |
+| DELETE | `/api/consultas/{id}/` | Cancela consulta      |
 
-SGHSS/
-│ manage.py
-│ requirements.txt
-│ .gitignore
-│
-├── hospital_api/
-│ ├── settings.py
-│ ├── urls.py
-│ ├── wsgi.py
-│ └── init.py
-│
-└── pacientes/
-├── admin.py
-├── apps.py
-├── models.py
-├── serializers.py
-├── views.py
-├── urls.py
-├── tests.py
-└── migrations/
+## 🚀 Como Rodar o Projeto Localmente
+1. Clonar o repositório
+``` bash
+git clone https://github.com/ThiagoMaylon/sghss-api
+cd sghss-api 
+```
+2. Criar e ativar o ambiente virtual
+
+Windows:
+``` bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+Linux/Mac:
+``` bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+3. Instalar as dependências
+```bash
+pip install -r requirements.txt
+
+```
+4. Criar o banco e aplicar as migrations
+```bash
+python manage.py makemigrations
+python manage.py migrate
+
+```
+5. Rodar o servidor
+``` bash
+python manage.py runserver
+
+```
