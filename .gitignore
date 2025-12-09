@@ -1,0 +1,32 @@
+# Ambiente virtual
+.venv/
+venv/
+ENV/
+
+# Django
+db.sqlite3
+__pycache__/
+*.pyc
+
+# Arquivos sensíveis
+*.env
+
+# Logs
+*.log
+
+# Code helpers
+*.pot
+*.pyd
+*.pyo
+
+# IDEs
+.vscode/
+.idea/
+
+# Build
+dist/
+build/
+
+# Temporários
+*.tmp
+*.temp
